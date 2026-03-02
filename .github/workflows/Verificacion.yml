@@ -1,0 +1,30 @@
+name: CI - Verificación de Compilación
+
+# Indica cuándo se debe ejecutar este flujo
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. Descarga el código del repositorio
+    - uses: actions/checkout@v4
+
+    # 2. Configura el entorno de .NET
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 8.0.x # Cambia a 7.0.x o 6.0.x si usas una versión anterior
+
+    # 3. Restaura las dependencias (como System.Data.SqlClient)
+    - name: Restore dependencies
+      run: dotnet restore
+
+    # 4. Compila el proyecto
+    - name: Build
+      run: dotnet build --no-restore --configuration Release
